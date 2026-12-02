@@ -41,7 +41,6 @@
       font-size: 15px;
     }
 
-    /* Container melebar proporsional di PC & tetap rapi di HP */
     .container {
       width: 100%;
       max-width: 1280px;
@@ -54,7 +53,7 @@
       background: linear-gradient(120deg, #312e81 0%, #4f46e5 52%, #0f766e 100%);
       color: #ffffff;
       border-radius: var(--radius);
-      padding: clamp(16px, 2.5vw, 26px);
+      padding: clamp(16px, 2.5vw, 24px);
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -137,17 +136,6 @@
       font-family: inherit;
     }
 
-    header select {
-      width: auto;
-      max-width: 100%;
-      padding: 8px 13px;
-      font-size: 13px;
-      font-weight: 600;
-      background: #ffffff;
-      color: #1e1b4b;
-      border-color: #ffffff;
-    }
-
     input:focus, select:focus, textarea:focus {
       outline: none;
       border-color: var(--primary);
@@ -176,7 +164,7 @@
       background: #ffffff;
       border: 1px solid #ddd6fe;
       color: #4338ca;
-      padding: 10px 18px;
+      padding: 10px 16px;
       border-radius: 11px;
       font-size: 14px;
       font-weight: 600;
@@ -210,6 +198,10 @@
 
     .card.teal-accent { border-left-color: var(--teal); }
     .card.purple-accent { border-left-color: var(--primary-2); }
+    .card.boosted-card {
+      border-left-color: #d97706;
+      background: linear-gradient(180deg, #fffbeb 0%, #ffffff 38%);
+    }
 
     .card-header {
       display: flex;
@@ -243,7 +235,6 @@
       background: linear-gradient(90deg, #f59e0b, #ea580c);
     }
 
-    /* Grid Responsif untuk PC & HP */
     .grid-cards {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
@@ -283,15 +274,15 @@
       border-top-color: var(--amber);
     }
 
-    .stat-box .num { font-size: 26px; font-weight: 800; margin-top: 4px; color: #1e1b4b; }
+    .stat-box .num { font-size: 24px; font-weight: 800; margin-top: 4px; color: #1e1b4b; }
 
     /* Buttons & Badges */
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
-      padding: 9px 16px;
+      gap: 7px;
+      padding: 9px 15px;
       border-radius: 10px;
       border: 1px solid #c7d2fe;
       background: #eef2ff;
@@ -313,13 +304,30 @@
     }
 
     .btn-primary:hover { filter: brightness(1.06); }
-    .btn-sm { padding: 7px 13px; font-size: 13px; }
+
+    .btn-boost {
+      background: linear-gradient(135deg, #d97706, #ea580c);
+      color: #ffffff;
+      border: none;
+    }
+
+    .btn-google {
+      background: #ffffff;
+      color: #1e293b;
+      border: 1px solid #cbd5e1;
+      padding: 11px 16px;
+      font-size: 14px;
+    }
+
+    .btn-google:hover { background: #f8fafc; }
+
+    .btn-sm { padding: 7px 12px; font-size: 12px; }
 
     .badge {
       display: inline-block;
-      padding: 4px 11px;
+      padding: 4px 10px;
       border-radius: 999px;
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 800;
     }
 
@@ -327,6 +335,7 @@
     .b-warn { background: var(--warn-bg); color: var(--warn-text); }
     .b-bad { background: var(--bad-bg); color: var(--bad-text); }
     .b-info { background: #e0e7ff; color: #3730a3; }
+    .b-boost { background: #fef08a; color: #854d0e; border: 1px solid #facc15; }
 
     .reward-tag {
       background: #ccfbf1;
@@ -339,6 +348,30 @@
 
     .form-group { margin-bottom: 14px; }
     .row-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+
+    .summary-box {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 14px;
+      margin: 12px 0;
+      font-size: 13px;
+    }
+
+    .summary-line {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 6px;
+    }
+
+    .summary-line.total {
+      border-top: 1px dashed #cbd5e1;
+      padding-top: 8px;
+      margin-top: 8px;
+      margin-bottom: 0;
+      font-weight: 800;
+      color: #1e1b4b;
+    }
 
     /* Modal / Drawer Overlay */
     .modal-backdrop {
@@ -375,8 +408,6 @@
       font-weight: 500;
     }
     .alert-info { background: #e0e7ff; color: #1e1b4b; border-color: #a5b4fc; }
-    .alert-warn { background: var(--warn-bg); color: var(--warn-text); border-color: #fcd34d; }
-    .alert-bad { background: var(--bad-bg); color: var(--bad-text); border-color: #fda4af; }
 
     .notice-toast {
       position: fixed;
@@ -415,12 +446,10 @@
     }
     .table-wrap { overflow-x: auto; border-radius: 10px; border: 1px solid #e2e8f0; }
 
-    /* Breakpoint khusus Layar HP (Mobile) */
     @media (max-width: 680px) {
       body { font-size: 14px; }
       header { flex-direction: column; align-items: stretch; }
       .user-bar { flex-direction: column; align-items: stretch; }
-      header select { width: 100%; }
       .grid-cards, .grid-2, .grid-3 { grid-template-columns: 1fr; }
       .modal { padding: 18px; }
     }
@@ -433,35 +462,25 @@
         <div class="brand-icon">R</div>
         <div>
           <h1>RespondenKu</h1>
-          <span>Pencarian & Validasi Responden Riset Mahasiswa</span>
+          <span>Platform Responden Riset Mahasiswa • Akun Google</span>
         </div>
       </div>
 
-      <div class="user-bar">
-        <select id="userSwitcher" aria-label="Pilih Akun Pengguna">
-          <option value="u1">Nadia Putri (S1 Bisnis Digital, 21 thn, Semarang)</option>
-          <option value="u2">Raka Pratama (S1 Manajemen, 22 thn, Yogyakarta)</option>
-          <option value="u3">Dina Maharani (S1 Sistem Informasi, 20 thn, Bandung)</option>
-        </select>
-        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-          <div class="pill pill-gold">Poin: <strong id="userPoints">0</strong></div>
-          <div class="pill">Terisi: <strong id="userFilledCount">0</strong> survei</div>
-        </div>
-      </div>
+      <div class="user-bar" id="headerUserBar"></div>
     </header>
 
     <nav id="navTabs">
       <button class="tab-btn active" data-tab="cari">Cari Survei</button>
       <button class="tab-btn" data-tab="buat">Buat Survei</button>
-      <button class="tab-btn" data-tab="riwayat">Status Respons Saya</button>
-      <button class="tab-btn" data-tab="kelola">Kelola Survei & Moderasi</button>
-      <button class="tab-btn" data-tab="testing">Metrik Uji Coba</button>
+      <button class="tab-btn" data-tab="dompet">Dompet & Top-Up</button>
+      <button class="tab-btn" data-tab="riwayat">Status Respons</button>
+      <button class="tab-btn" data-tab="kelola">Kelola & Fast-Track</button>
     </nav>
 
     <main id="appView"></main>
   </div>
 
-  <!-- Modal Alur Screening & Pengisian Survei -->
+  <!-- Modal Alur Login Google, Screening, Pengisian & Paket Fast-Track -->
   <div class="modal-backdrop" id="surveyModal">
     <div class="modal" id="modalContent"></div>
   </div>
@@ -469,78 +488,90 @@
   <div class="notice-toast" id="toast"></div>
 
   <script>
-    const STORAGE_KEY = "respondenku_v4_state";
+    // Masukkan URL endpoint database Anda (misalnya Google Apps Script Web App, Supabase Edge Function, atau REST API milik Anda)
+    const DATABASE_ENDPOINT_URL = "";
+    const PLATFORM_FEE_RATE = 0.15; // Biaya layanan 15%
+    const STORAGE_KEY = "respondenku_v6_state";
+
+    const GOOGLE_ACCOUNTS = [
+      {
+        id: "g_nadia",
+        name: "Nadia Putri",
+        email: "nadia.putri@students.undip.ac.id",
+        major: "S1 Bisnis Digital",
+        age: 21,
+        city: "Semarang",
+        habit: "E-Wallet & Belanja Online"
+      },
+      {
+        id: "g_raka",
+        name: "Raka Pratama",
+        email: "raka.pratama@mail.ugm.ac.id",
+        major: "S1 Manajemen",
+        age: 22,
+        city: "Yogyakarta",
+        habit: "Transportasi Online & PayLater"
+      },
+      {
+        id: "g_dina",
+        name: "Dina Maharani",
+        email: "dina.maharani@students.itb.ac.id",
+        major: "S1 Sistem Informasi",
+        age: 20,
+        city: "Bandung",
+        habit: "E-Commerce & Streaming"
+      }
+    ];
 
     const DEFAULT_STATE = {
-      currentUserId: "u1",
+      loggedInUser: null,
       activeTab: "cari",
-      users: [
+      points: 50,
+      filledCount: 2,
+      platformFeeCollected: 0,
+      transactions: [
         {
-          id: "u1",
-          name: "Nadia Putri",
-          email: "nadia.putri@students.undip.ac.id",
-          age: 21,
-          city: "Semarang",
-          habit: "E-Wallet & Belanja Online",
-          points: 25,
-          filledCount: 2,
-          credibility: 95
-        },
-        {
-          id: "u2",
-          name: "Raka Pratama",
-          email: "raka.pratama@mail.ugm.ac.id",
-          age: 22,
-          city: "Yogyakarta",
-          habit: "Transportasi Online & PayLater",
-          points: 40,
-          filledCount: 3,
-          credibility: 98
-        },
-        {
-          id: "u3",
-          name: "Dina Maharani",
-          email: "dina.maharani@students.itb.ac.id",
-          age: 20,
-          city: "Bandung",
-          habit: "E-Commerce & Streaming",
-          points: 10,
-          filledCount: 1,
-          credibility: 88
+          id: "tx_init_1",
+          type: "Bonus Awal",
+          gross: 50,
+          fee: 0,
+          net: 50,
+          method: "Sistem",
+          time: "Awal sesi"
         }
       ],
       surveys: [
         {
           id: "s1",
-          ownerId: "u2",
+          ownerKey: "user_2",
           title: "Minat Penggunaan PayLater di Kalangan Mahasiswa",
-          researcher: "Raka Pratama • S1 Manajemen",
+          researcher: "Peneliti • S1 Manajemen",
           minAge: 20,
           maxAge: 25,
           city: "Semua Kota",
           habitKeyword: "PayLater",
           quota: 25,
           rewardPoints: 15,
-          externalUrl: "https://docs.google.com/forms/d/e/contoh-survei-paylater",
+          boostTier: "Boost Prioritas",
           verificationCode: "PAYLATER26",
           screeningQuestion: "Apakah Anda pernah menggunakan atau mengecek fitur PayLater dalam 3 bulan terakhir?",
           screeningExpected: "ya",
           mainQuestion: "Apa pertimbangan utama Anda sebelum memakai layanan PayLater untuk kebutuhan harian?",
-          attentionCheck: "Untuk memastikan ketelitian membaca, pilih opsi 'Ya, saya membaca' pada bagian ini.",
+          attentionCheck: "Pilih opsi 'Ya, saya membaca' untuk validasi instrumen.",
           attentionExpected: "ya"
         },
         {
           id: "s2",
-          ownerId: "u3",
+          ownerKey: "user_3",
           title: "Pengalaman Transaksi E-Wallet Mahasiswa Kota Pelajar",
-          researcher: "Dina Maharani • S1 Sistem Informasi",
+          researcher: "Peneliti • S1 Sistem Informasi",
           minAge: 19,
           maxAge: 23,
           city: "Semarang",
           habitKeyword: "E-Wallet",
           quota: 20,
           rewardPoints: 10,
-          externalUrl: "https://docs.google.com/forms/d/e/contoh-survei-ewallet",
+          boostTier: "Standard",
           verificationCode: "EWALLET26",
           screeningQuestion: "Apakah Anda berdomisili/kuliah di Semarang dan aktif memakai e-wallet minimal 2x seminggu?",
           screeningExpected: "ya",
@@ -553,34 +584,14 @@
         {
           id: "r1",
           surveyId: "s1",
-          respondentId: "u1",
-          respondentName: "Nadia Putri",
+          respondentAlias: "Responden #101",
           answer: "Takut bunga tersembunyi dan ingin menjaga pengeluaran bulanan tetap terkontrol.",
           durationSec: 18,
           codeMatched: true,
-          attentionPassed: true,
           status: "Tervalidasi",
           pointsAwarded: 15,
           createdAt: "Hari ini, 10:15"
-        },
-        {
-          id: "r2",
-          surveyId: "s2",
-          respondentId: "u3",
-          respondentName: "Dina Maharani",
-          answer: "Kadang saldo tertunda saat top-up dari bank daerah pada jam sibuk.",
-          durationSec: 5,
-          codeMatched: true,
-          attentionPassed: true,
-          status: "Pending",
-          pointsAwarded: 10,
-          createdAt: "Hari ini, 11:02"
         }
-      ],
-      telemetry: [
-        { step: "Buka Katalog", user: "Nadia Putri", outcome: "Sukses", note: "Melihat kecocokan kriteria" },
-        { step: "Pre-Screening", user: "Nadia Putri", outcome: "Lolos", note: "Memenuhi kriteria awal" },
-        { step: "Submit Respons", user: "Nadia Putri", outcome: "Tervalidasi", note: "Durasi 18 detik & kode cocok" }
       ]
     };
 
@@ -602,28 +613,30 @@
       } catch (e) {}
     }
 
+    // Mengirim data terstruktur ke endpoint database pemilik website (email & detail masuk ke server/database tujuan, tidak dirender ke UI publik)
+    async function syncToOwnerDatabase(collection, payload) {
+      if (!DATABASE_ENDPOINT_URL) return;
+      try {
+        await fetch(DATABASE_ENDPOINT_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            collection,
+            timestamp: new Date().toISOString(),
+            data: payload
+          })
+        });
+      } catch (err) {
+        // Kegagalan jaringan tidak mengganggu alur antarmuka pengguna
+      }
+    }
+
     function showToast(msg) {
       const el = document.getElementById("toast");
       el.textContent = msg;
       el.classList.add("show");
       clearTimeout(window.__toastTimer);
       window.__toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
-    }
-
-    function logTelemetry(step, outcome, note) {
-      const u = getCurrentUser();
-      state.telemetry.unshift({
-        step,
-        user: u.name,
-        outcome,
-        note
-      });
-      state.telemetry = state.telemetry.slice(0, 30);
-      saveState();
-    }
-
-    function getCurrentUser() {
-      return state.users.find(u => u.id === state.currentUserId) || state.users[0];
     }
 
     function calcMatchScore(user, survey) {
@@ -649,23 +662,159 @@
       const habitOk = !survey.habitKeyword || user.habit.toLowerCase().includes(survey.habitKeyword.toLowerCase());
       if (habitOk) {
         score += 33;
-        reasons.push(`Minat/kebiasaan cocok (${survey.habitKeyword})`);
+        reasons.push(`Kebiasaan cocok (${survey.habitKeyword})`);
       } else {
         reasons.push(`Target kebiasaan: ${survey.habitKeyword}`);
       }
 
-      return { score, reasons, eligible: ageOk && cityOk && habitOk };
+      return { score, reasons };
+    }
+
+    function getBoostRank(tier) {
+      if (tier === "Fast-Track Target") return 2;
+      if (tier === "Boost Prioritas") return 1;
+      return 0;
     }
 
     function renderHeader() {
-      const u = getCurrentUser();
-      document.getElementById("userSwitcher").value = u.id;
-      document.getElementById("userPoints").textContent = u.points;
-      document.getElementById("userFilledCount").textContent = u.filledCount;
+      const bar = document.getElementById("headerUserBar");
+      if (!state.loggedInUser) {
+        bar.innerHTML = `<button class="btn btn-google" id="openGoogleLoginBtn">Masuk dengan Google</button>`;
+        document.getElementById("openGoogleLoginBtn").onclick = openGoogleLoginModal;
+      } else {
+        bar.innerHTML = `
+          <div class="pill">${escapeHtml(state.loggedInUser.name)} • ${escapeHtml(state.loggedInUser.major)}</div>
+          <div class="pill pill-gold">Saldo: <strong id="userPoints">${state.points}</strong> poin</div>
+          <div class="pill">Terisi: <strong>${state.filledCount}</strong></div>
+          <button class="btn btn-sm" id="logoutGoogleBtn">Keluar</button>
+        `;
+        document.getElementById("logoutGoogleBtn").onclick = () => {
+          state.loggedInUser = null;
+          saveState();
+          renderView();
+          showToast("Anda telah keluar dari akun Google.");
+        };
+      }
 
       document.querySelectorAll(".tab-btn").forEach(btn => {
         btn.classList.toggle("active", btn.dataset.tab === state.activeTab);
       });
+    }
+
+    function requireGoogleLogin(actionLabel) {
+      if (state.loggedInUser) return true;
+      showToast(`Silakan masuk dengan Google terlebih dahulu untuk ${actionLabel}.`);
+      openGoogleLoginModal();
+      return false;
+    }
+
+    function openGoogleLoginModal() {
+      const modal = document.getElementById("surveyModal");
+      const box = document.getElementById("modalContent");
+
+      const accountButtons = GOOGLE_ACCOUNTS.map(acc => `
+        <button type="button" class="btn btn-google" style="justify-content: flex-start; text-align: left;" data-pick-google="${acc.id}">
+          <div>
+            <div><strong>${escapeHtml(acc.name)}</strong> (${escapeHtml(acc.major)})</div>
+            <div class="muted">${escapeHtml(acc.age)} thn • ${escapeHtml(acc.city)}</div>
+          </div>
+        </button>
+      `).join("");
+
+      box.innerHTML = `
+        <div class="card-header">
+          <div>
+            <div class="card-title">Masuk dengan Akun Google</div>
+            <div class="muted">Data akun & email dikirim langsung ke database pemilik platform</div>
+          </div>
+          <button class="btn btn-sm" id="closeModalBtn">Tutup</button>
+        </div>
+
+        <div class="alert alert-info">
+          Pilih akun Google atau masukkan akun Google Anda untuk melengkapi profil kriteria riset.
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px;">
+          ${accountButtons}
+        </div>
+
+        <form id="customGoogleForm" style="border-top: 1px solid #e2e8f0; padding-top: 14px;">
+          <div class="card-title" style="font-size: 14px; margin-bottom: 10px;">Atau Masuk dengan Akun Google Lain</div>
+          <div class="grid-2">
+            <div class="form-group">
+              <label>Nama Lengkap</label>
+              <input type="text" name="name" required placeholder="Nama Anda" />
+            </div>
+            <div class="form-group">
+              <label>Email Google</label>
+              <input type="email" name="email" required placeholder="nama@students.undip.ac.id" />
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="form-group">
+              <label>Usia</label>
+              <input type="number" name="age" min="17" max="45" value="21" required />
+            </div>
+            <div class="form-group">
+              <label>Kota Domisili / Studi</label>
+              <input type="text" name="city" value="Semarang" required />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Kebiasaan / Minat Digital</label>
+            <input type="text" name="habit" value="E-Wallet & Belanja Online" required />
+          </div>
+          <button type="submit" class="btn btn-primary">Lanjutkan dengan Google</button>
+        </form>
+      `;
+
+      modal.classList.add("open");
+      document.getElementById("closeModalBtn").onclick = () => modal.classList.remove("open");
+
+      document.querySelectorAll("[data-pick-google]").forEach(btn => {
+        btn.onclick = () => {
+          const acc = GOOGLE_ACCOUNTS.find(a => a.id === btn.dataset.pickGoogle);
+          if (!acc) return;
+          state.loggedInUser = { ...acc };
+          syncToOwnerDatabase("users_login", {
+            name: acc.name,
+            email: acc.email,
+            age: acc.age,
+            city: acc.city,
+            habit: acc.habit
+          });
+          saveState();
+          modal.classList.remove("open");
+          renderView();
+          showToast(`Masuk sebagai ${acc.name}`);
+        };
+      });
+
+      document.getElementById("customGoogleForm").onsubmit = (e) => {
+        e.preventDefault();
+        const fd = new FormData(e.target);
+        const userObj = {
+          id: "g_" + Date.now(),
+          name: fd.get("name").toString().trim(),
+          email: fd.get("email").toString().trim(),
+          major: "Mahasiswa",
+          age: Number(fd.get("age")),
+          city: fd.get("city").toString().trim(),
+          habit: fd.get("habit").toString().trim()
+        };
+        state.loggedInUser = userObj;
+        syncToOwnerDatabase("users_login", {
+          name: userObj.name,
+          email: userObj.email,
+          age: userObj.age,
+          city: userObj.city,
+          habit: userObj.habit
+        });
+        saveState();
+        modal.classList.remove("open");
+        renderView();
+        showToast(`Selamat datang, ${userObj.name}!`);
+      };
     }
 
     function renderView() {
@@ -673,31 +822,41 @@
       const view = document.getElementById("appView");
       if (state.activeTab === "cari") view.innerHTML = viewCariSurvei();
       else if (state.activeTab === "buat") view.innerHTML = viewBuatSurvei();
+      else if (state.activeTab === "dompet") view.innerHTML = viewDompetTopUp();
       else if (state.activeTab === "riwayat") view.innerHTML = viewRiwayatRespons();
-      else if (state.activeTab === "kelola") view.innerHTML = viewKelolaSurvei();
-      else if (state.activeTab === "testing") view.innerHTML = viewMetrikTesting();
+      else if (state.activeTab === "kelola") view.innerHTML = viewKelolaFastTrack();
       bindEvents();
     }
 
     function viewCariSurvei() {
-      const u = getCurrentUser();
-      const barRequirementMet = u.filledCount >= 1;
+      const profileForMatch = state.loggedInUser || {
+        age: 21,
+        city: "Semarang",
+        habit: "E-Wallet & Belanja Online"
+      };
 
-      const cards = state.surveys.map((s, idx) => {
-        const match = calcMatchScore(u, s);
-        const alreadySubmitted = state.responses.some(r => r.surveyId === s.id && r.respondentId === u.id);
+      const sortedSurveys = [...state.surveys].sort(
+        (a, b) => getBoostRank(b.boostTier) - getBoostRank(a.boostTier)
+      );
+
+      const cards = sortedSurveys.map((s, idx) => {
+        const match = calcMatchScore(profileForMatch, s);
         const badgeClass = match.score >= 67 ? "b-ok" : "b-warn";
-        const cardAccent = idx % 2 === 1 ? "teal-accent" : "purple-accent";
+        const isBoosted = s.boostTier && s.boostTier !== "Standard";
+        const cardClass = isBoosted ? "boosted-card" : (idx % 2 === 1 ? "teal-accent" : "purple-accent");
 
         return `
-          <div class="card ${cardAccent}" style="margin-bottom: 0; display: flex; flex-direction: column; justify-content: space-between;">
+          <div class="card ${cardClass}" style="margin-bottom: 0; display: flex; flex-direction: column; justify-content: space-between;">
             <div>
               <div class="card-header">
                 <div>
+                  <div style="display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 4px;">
+                    ${isBoosted ? `<span class="badge b-boost">${escapeHtml(s.boostTier)}</span>` : ""}
+                    <span class="badge ${badgeClass}">${match.score}% Cocok</span>
+                  </div>
                   <div class="card-title">${escapeHtml(s.title)}</div>
                   <div class="muted">${escapeHtml(s.researcher)} • Kuota ${s.quota} responden</div>
                 </div>
-                <span class="badge ${badgeClass}">${match.score}% Cocok</span>
               </div>
 
               <div class="progress-track">
@@ -715,11 +874,7 @@
 
             <div class="card-header" style="margin-bottom: 0; align-items: center; padding-top: 10px; border-top: 1px solid #f1f5f9;">
               <span class="reward-tag">+${s.rewardPoints} Poin</span>
-              ${
-                alreadySubmitted
-                  ? `<span class="badge b-info">Sudah Diisi</span>`
-                  : `<button class="btn btn-primary btn-sm" data-start-survey="${s.id}">Mulai Pre-Screening</button>`
-              }
+              <button class="btn btn-primary btn-sm" data-start-survey="${s.id}">Mulai Pre-Screening</button>
             </div>
           </div>
         `;
@@ -727,8 +882,8 @@
 
       return `
         ${
-          !barRequirementMet
-            ? `<div class="alert alert-warn">Aturan barter riset: isi minimal 1 survei untuk membuka akses publikasi survei sendiri secara penuh.</div>`
+          !state.loggedInUser
+            ? `<div class="alert alert-info">Klik <strong>Masuk dengan Google</strong> di kanan atas untuk mencocokkan kriteria dengan profil Anda.</div>`
             : ""
         }
         <div class="grid-cards">${cards}</div>
@@ -736,13 +891,10 @@
     }
 
     function viewBuatSurvei() {
-      const u = getCurrentUser();
       return `
         <div class="card purple-accent">
-          <div class="card-title" style="margin-bottom: 4px;">Publikasikan Kebutuhan Responden</div>
-          <p class="muted" style="margin-bottom: 18px;">
-            Peneliti: <strong>${escapeHtml(u.name)}</strong> • Sertakan tautan kuesioner eksternal (Google Form/Typeform) dan kode verifikasi akhir agar responden dapat divalidasi.
-          </p>
+          <div class="card-title" style="margin-bottom: 4px;">Buat & Publikasikan Survei</div>
+          <p class="muted" style="margin-bottom: 18px;">Tentukan kriteria responden, poin imbalan, dan paket visibilitas survei.</p>
 
           <form id="createSurveyForm">
             <div class="form-group">
@@ -774,7 +926,7 @@
               </div>
               <div class="form-group">
                 <label>Kata Kunci Kebiasaan / Kriteria</label>
-                <input type="text" name="habitKeyword" value="E-Wallet" placeholder="Contoh: E-Wallet, PayLater, Kos" />
+                <input type="text" name="habitKeyword" value="E-Wallet" />
               </div>
             </div>
 
@@ -791,8 +943,12 @@
 
             <div class="grid-2">
               <div class="form-group">
-                <label>Tautan Form Eksternal (Opsional)</label>
-                <input type="url" name="externalUrl" placeholder="https://forms.gle/..." />
+                <label>Paket Visibilitas Awal</label>
+                <select name="boostTier">
+                  <option value="Standard">Standard (0 poin)</option>
+                  <option value="Boost Prioritas">Boost Prioritas (25 poin)</option>
+                  <option value="Fast-Track Target">Fast-Track Target (50 poin)</option>
+                </select>
               </div>
               <div class="form-group">
                 <label>Kode Verifikasi Akhir Form</label>
@@ -800,22 +956,13 @@
               </div>
             </div>
 
-            <div class="grid-2">
-              <div class="form-group">
-                <label>Pertanyaan Gerbang Pre-Screening (Syarat Wajib Lolos)</label>
-                <input type="text" name="screeningQuestion" required value="Apakah Anda memenuhi kriteria utama partisipan pada penelitian ini?" />
-              </div>
-              <div class="form-group">
-                <label>Jawaban Pre-Screening yang Diloloskan</label>
-                <select name="screeningExpected">
-                  <option value="ya">Ya</option>
-                  <option value="tidak">Tidak</option>
-                </select>
-              </div>
+            <div class="form-group">
+              <label>Pertanyaan Gerbang Pre-Screening</label>
+              <input type="text" name="screeningQuestion" required value="Apakah Anda memenuhi kriteria utama partisipan pada penelitian ini?" />
             </div>
 
             <div class="form-group">
-              <label>Pertanyaan Inti / Ringkasan Jawaban Responden</label>
+              <label>Pertanyaan Inti / Ringkasan Jawaban</label>
               <textarea name="mainQuestion" rows="2" required>Tuliskan pengalaman atau pendapat singkat Anda terkait topik penelitian ini.</textarea>
             </div>
 
@@ -827,30 +974,109 @@
       `;
     }
 
-    function viewRiwayatRespons() {
-      const u = getCurrentUser();
-      const myResp = state.responses.filter(r => r.respondentId === u.id);
+    function viewDompetTopUp() {
+      const txRows = state.transactions.map(t => `
+        <tr>
+          <td>${escapeHtml(t.type)}</td>
+          <td>${t.gross} poin</td>
+          <td>${t.fee} poin (15%)</td>
+          <td><strong>${t.net} poin</strong></td>
+          <td class="muted">${escapeHtml(t.method)} • ${escapeHtml(t.time)}</td>
+        </tr>
+      `).join("");
 
-      if (!myResp.length) {
-        return `
-          <div class="card teal-accent">
-            <div class="card-title">Belum Ada Riwayat Respons</div>
-            <p class="muted" style="margin-top: 4px;">Silakan buka tab <strong>Cari Survei</strong> untuk mulai mengisi survei yang sesuai kriteria.</p>
+      return `
+        <div class="grid-3">
+          <div class="stat-box">
+            <div class="muted">Saldo Poin Aktif</div>
+            <div class="num">${state.points}</div>
           </div>
-        `;
-      }
+          <div class="stat-box teal">
+            <div class="muted">Tarif Biaya Layanan</div>
+            <div class="num">15%</div>
+          </div>
+          <div class="stat-box amber">
+            <div class="muted">Akumulasi Fee Platform</div>
+            <div class="num">${state.platformFeeCollected} poin</div>
+          </div>
+        </div>
 
-      const rows = myResp.map(r => {
+        <div class="card purple-accent">
+          <div class="card-title" style="margin-bottom: 4px;">Top-Up Poin & Kalkulasi Biaya Layanan (15%)</div>
+          <p class="muted" style="margin-bottom: 14px;">
+            Biaya layanan platform sebesar <strong>15%</strong> dipotong otomatis saat Top-Up; saldo bersih (<strong>85%</strong>) masuk ke dompet insentif Anda.
+          </p>
+
+          <form id="topUpForm">
+            <div class="grid-2">
+              <div class="form-group">
+                <label>Pilih Paket Top-Up (Bruto)</label>
+                <select id="topUpGrossSelect" name="gross">
+                  <option value="100">Paket 100 Poin (Rp100.000)</option>
+                  <option value="200">Paket 200 Poin (Rp200.000)</option>
+                  <option value="500">Paket 500 Poin (Rp500.000)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Metode Pembayaran</label>
+                <select name="method">
+                  <option value="QRIS Instan">QRIS Instan</option>
+                  <option value="E-Wallet">E-Wallet</option>
+                  <option value="Transfer Bank">Transfer Bank</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="summary-box" id="topUpBreakdown"></div>
+
+            <button type="submit" class="btn btn-primary">Konfirmasi Top-Up</button>
+          </form>
+        </div>
+
+        <div class="card teal-accent">
+          <div class="card-title" style="margin-bottom: 12px;">Riwayat Top-Up & Biaya Layanan</div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Jenis</th>
+                  <th>Bruto</th>
+                  <th>Biaya Layanan</th>
+                  <th>Saldo Masuk</th>
+                  <th>Keterangan</th>
+                </tr>
+              </thead>
+              <tbody>${txRows}</tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    function updateTopUpBreakdown() {
+      const sel = document.getElementById("topUpGrossSelect");
+      const box = document.getElementById("topUpBreakdown");
+      if (!sel || !box) return;
+      const gross = Number(sel.value);
+      const fee = Math.round(gross * PLATFORM_FEE_RATE);
+      const net = gross - fee;
+      box.innerHTML = `
+        <div class="summary-line"><span>Nominal Paket Top-Up</span><span>${gross} poin</span></div>
+        <div class="summary-line"><span>Biaya Layanan Platform (15%)</span><span>-${fee} poin</span></div>
+        <div class="summary-line total"><span>Saldo Insentif Bersih Diterima</span><span>+${net} poin</span></div>
+      `;
+    }
+
+    function viewRiwayatRespons() {
+      const rows = state.responses.map(r => {
         const s = state.surveys.find(item => item.id === r.surveyId);
         const badgeClass =
           r.status === "Tervalidasi" ? "b-ok" : r.status === "Ditolak" ? "b-bad" : "b-warn";
-
         return `
           <tr>
-            <td><strong>${escapeHtml(s ? s.title : "Survei")}</strong><br><span class="muted">${escapeHtml(r.createdAt)}</span></td>
+            <td><strong>${escapeHtml(s ? s.title : "Survei")}</strong><br><span class="muted">${escapeHtml(r.respondentAlias)} • ${escapeHtml(r.createdAt)}</span></td>
             <td>${r.durationSec} detik</td>
-            <td>${r.codeMatched ? "Cocok" : "Tidak Cocok"}</td>
-            <td><span class="reward-tag">+${r.status === "Ditolak" ? 0 : r.pointsAwarded} poin</span></td>
+            <td><strong>+${r.status === "Tervalidasi" ? r.pointsAwarded : 0} poin</strong></td>
             <td><span class="badge ${badgeClass}">${escapeHtml(r.status)}</span></td>
           </tr>
         `;
@@ -858,16 +1084,15 @@
 
       return `
         <div class="card teal-accent">
-          <div class="card-title" style="margin-bottom: 14px;">Status Respons & Poin Saya</div>
+          <div class="card-title" style="margin-bottom: 12px;">Status Respons & Poin</div>
           <div class="table-wrap">
             <table>
               <thead>
                 <tr>
-                  <th>Judul Survei</th>
+                  <th>Survei & Status</th>
                   <th>Durasi</th>
-                  <th>Kode</th>
                   <th>Poin</th>
-                  <th>Status</th>
+                  <th>Validasi</th>
                 </tr>
               </thead>
               <tbody>${rows}</tbody>
@@ -877,343 +1102,139 @@
       `;
     }
 
-    function viewKelolaSurvei() {
-      const u = getCurrentUser();
-      const mySurveys = state.surveys.filter(s => s.ownerId === u.id);
-      const relatedResponses = state.responses.filter(r =>
-        mySurveys.some(s => s.id === r.surveyId)
-      );
-
-      const surveyListHtml = mySurveys.length
-        ? `<div class="grid-cards">${mySurveys.map(s => {
-            const count = state.responses.filter(r => r.surveyId === s.id).length;
-            return `
-              <div class="card teal-accent" style="margin-bottom: 0; background: #f8fafc;">
-                <div class="card-header" style="margin-bottom: 6px;">
-                  <strong>${escapeHtml(s.title)}</strong>
-                  <span class="badge b-info">${count} / ${s.quota} Respons</span>
-                </div>
-                <div class="muted">Kode Verifikasi: <strong>${escapeHtml(s.verificationCode)}</strong> • Imbalan: ${s.rewardPoints} poin</div>
-              </div>
-            `;
-          }).join("")}</div>`
-        : `<p class="muted">Anda belum membuat survei atas akun ini. Gunakan tab <strong>Buat Survei</strong> atau tinjau seluruh respons di bawah.</p>`;
-
-      const moderationRows = (relatedResponses.length ? relatedResponses : state.responses).map(r => {
-        const s = state.surveys.find(item => item.id === r.surveyId);
-        const speedFlag = r.durationSec < 6 ? `<span class="badge b-bad">Terlalu Cepat (${r.durationSec}d)</span>` : `<span class="badge b-ok">Wajar (${r.durationSec}d)</span>`;
-        const statusBadge =
-          r.status === "Tervalidasi" ? "b-ok" : r.status === "Ditolak" ? "b-bad" : "b-warn";
-
+    function viewKelolaFastTrack() {
+      const surveyCards = state.surveys.map(s => {
+        const isBoosted = s.boostTier && s.boostTier !== "Standard";
         return `
-          <tr>
-            <td>
-              <strong>${escapeHtml(r.respondentName)}</strong><br>
-              <span class="muted">${escapeHtml(s ? s.title : "")}</span>
-            </td>
-            <td>${escapeHtml(r.answer)}</td>
-            <td>${speedFlag}</td>
-            <td><span class="badge ${statusBadge}">${escapeHtml(r.status)}</span></td>
-            <td>
-              <div class="row-actions" style="margin-top: 0;">
-                <button class="btn btn-sm" data-moderate="${r.id}" data-action="Tervalidasi">Validasi</button>
-                <button class="btn btn-sm" data-moderate="${r.id}" data-action="Ditolak">Tolak</button>
+          <div class="card ${isBoosted ? "boosted-card" : "purple-accent"}" style="margin-bottom: 0;">
+            <div class="card-header">
+              <div>
+                <span class="badge ${isBoosted ? "b-boost" : "b-info"}">${escapeHtml(s.boostTier || "Standard")}</span>
+                <div class="card-title" style="margin-top: 6px;">${escapeHtml(s.title)}</div>
+                <div class="muted">Kuota ${s.quota} • Imbalan ${s.rewardPoints} poin/responden</div>
               </div>
-            </td>
-          </tr>
+            </div>
+            <div class="row-actions">
+              <button class="btn btn-sm" data-boost="${s.id}" data-tier="Boost Prioritas" data-cost="25">Boost Prioritas (25 poin)</button>
+              <button class="btn btn-boost btn-sm" data-boost="${s.id}" data-tier="Fast-Track Target" data-cost="50">Fast-Track Target (50 poin)</button>
+            </div>
+          </div>
         `;
       }).join("");
 
       return `
-        <div class="card purple-accent">
-          <div class="card-header">
-            <div>
-              <div class="card-title">Survei Milik Anda</div>
-              <p class="muted">Pantau kuota dan kode verifikasi kuesioner</p>
-            </div>
-            <button class="btn btn-sm" id="exportCsvBtn">Unduh Dataset CSV</button>
-          </div>
-          ${surveyListHtml}
-        </div>
-
         <div class="card teal-accent">
-          <div class="card-title" style="margin-bottom: 14px;">Moderasi Respons (Pending / Tervalidasi / Ditolak)</div>
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>Responden</th>
-                  <th>Jawaban</th>
-                  <th>Indikator Waktu</th>
-                  <th>Status</th>
-                  <th>Aksi</th>
-                </tr>
-              </thead>
-              <tbody>${moderationRows}</tbody>
-            </table>
-          </div>
-        </div>
-      `;
-    }
-
-    function viewMetrikTesting() {
-      const totalResp = state.responses.length;
-      const validResp = state.responses.filter(r => r.status === "Tervalidasi").length;
-      const pendingResp = state.responses.filter(r => r.status === "Pending").length;
-      const rejectedResp = state.responses.filter(r => r.status === "Ditolak").length;
-
-      const logRows = state.telemetry.map(t => `
-        <tr>
-          <td>${escapeHtml(t.step)}</td>
-          <td>${escapeHtml(t.user)}</td>
-          <td><span class="badge b-info">${escapeHtml(t.outcome)}</span></td>
-          <td class="muted">${escapeHtml(t.note)}</td>
-        </tr>
-      `).join("");
-
-      return `
-        <div class="grid-3">
-          <div class="stat-box">
-            <div class="muted">Total Respons Masuk</div>
-            <div class="num">${totalResp}</div>
-          </div>
-          <div class="stat-box teal">
-            <div class="muted">Tervalidasi / Pending</div>
-            <div class="num">${validResp} / ${pendingResp}</div>
-          </div>
-          <div class="stat-box amber">
-            <div class="muted">Ditolak / Anomali</div>
-            <div class="num">${rejectedResp}</div>
-          </div>
-        </div>
-
-        <div class="card purple-accent">
-          <div class="card-header">
-            <div>
-              <div class="card-title">Log Aktivitas & Metrik Uji Coba (Testing Telemetry)</div>
-              <p class="muted">Merekam alur penggunaan saat demo atau usability testing dengan mahasiswa</p>
-            </div>
-            <button class="btn btn-sm" id="resetDemoBtn">Reset Data Uji Coba</button>
-          </div>
-
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>Tahap</th>
-                  <th>Pengguna</th>
-                  <th>Hasil</th>
-                  <th>Catatan</th>
-                </tr>
-              </thead>
-              <tbody>${logRows}</tbody>
-            </table>
-          </div>
+          <div class="card-title" style="margin-bottom: 4px;">Paket Fast-Track & Boost Visibilitas Survei</div>
+          <p class="muted" style="margin-bottom: 14px;">
+            Aktifkan <strong>Boost Prioritas</strong> atau <strong>Fast-Track Target</strong> menggunakan saldo poin untuk menaikkan posisi survei di katalog.
+          </p>
+          <div class="grid-cards">${surveyCards}</div>
         </div>
       `;
     }
 
     function openPreScreening(surveyId) {
+      if (!requireGoogleLogin("mengisi survei")) return;
       const s = state.surveys.find(item => item.id === surveyId);
       if (!s) return;
 
-      logTelemetry("Buka Pre-Screening", "Dimulai", s.title);
-
       const modal = document.getElementById("surveyModal");
-      const box = document.getElementById("modalContent");
-
-      box.innerHTML = `
-        <div class="card-header">
-          <div>
-            <div class="card-title">Gerbang Pre-Screening Kriteria</div>
-            <div class="muted">${escapeHtml(s.title)}</div>
-          </div>
-          <button class="btn btn-sm" id="closeModalBtn">Tutup</button>
-        </div>
-
-        <div class="alert alert-info">
-          Jawab pertanyaan saringan singkat berikut sebelum mengakses kuesioner utama agar kuota responden tetap tepat sasaran.
-        </div>
-
-        <form id="screeningForm">
-          <div class="form-group">
-            <label>${escapeHtml(s.screeningQuestion)}</label>
-            <div style="display: flex; gap: 20px; margin-top: 8px;">
-              <label style="font-weight: 500; display: flex; align-items: center; gap: 7px; margin: 0;">
-                <input type="radio" name="screenAns" value="ya" required style="width: auto;" /> Ya
-              </label>
-              <label style="font-weight: 500; display: flex; align-items: center; gap: 7px; margin: 0;">
-                <input type="radio" name="screenAns" value="tidak" required style="width: auto;" /> Tidak
-              </label>
-            </div>
-          </div>
-
-          <div class="row-actions">
-            <button type="submit" class="btn btn-primary">Cek Kelayakan</button>
-          </div>
-        </form>
-      `;
-
-      modal.classList.add("open");
-
-      document.getElementById("closeModalBtn").onclick = () => modal.classList.remove("open");
-
-      document.getElementById("screeningForm").onsubmit = (e) => {
-        e.preventDefault();
-        const ans = new FormData(e.target).get("screenAns");
-        if (ans !== s.screeningExpected) {
-          logTelemetry("Pre-Screening", "Tidak Lolos", `Jawaban '${ans}' tidak sesuai kriteria`);
-          box.innerHTML = `
-            <div class="card-title" style="margin-bottom: 8px;">Belum Memenuhi Kriteria Survei Ini</div>
-            <div class="alert alert-warn">
-              Terima kasih atas kesediaan Anda. Survei ini membutuhkan kriteria khusus sehingga belum cocok untuk profil saat ini, dan kuota responden tetap terjaga.
-            </div>
-            <button class="btn btn-primary" id="doneScreenFailBtn">Kembali ke Katalog</button>
-          `;
-          document.getElementById("doneScreenFailBtn").onclick = () => modal.classList.remove("open");
-          return;
-        }
-
-        logTelemetry("Pre-Screening", "Lolos", "Masuk ke pengisian survei");
-        openMainSurveyForm(s);
-      };
-    }
-
-    function openMainSurveyForm(s) {
       const box = document.getElementById("modalContent");
       const startTime = Date.now();
 
       box.innerHTML = `
         <div class="card-header">
           <div>
-            <div class="card-title">Pengisian Survei & Verifikasi</div>
-            <div class="muted">Imbalan: <span class="reward-tag">+${s.rewardPoints} poin</span> setelah tervalidasi</div>
+            <div class="card-title">Pre-Screening & Pengisian Survei</div>
+            <div class="muted">${escapeHtml(s.title)} • Imbalan +${s.rewardPoints} poin</div>
           </div>
-          <button class="btn btn-sm" id="closeModalBtn2">Batal</button>
+          <button class="btn btn-sm" id="closeModalBtn">Tutup</button>
         </div>
 
-        ${
-          s.externalUrl
-            ? `<div class="alert alert-info">
-                Langkah 1: Isi form utama di <a href="${escapeHtml(s.externalUrl)}" target="_blank" rel="noopener noreferrer"><strong>tautan kuesioner eksternal</strong></a>, lalu salin kode akhir ke kolom di bawah.<br>
-                <span class="muted">(Petunjuk uji coba: gunakan kode <strong>${escapeHtml(s.verificationCode)}</strong>)</span>
-               </div>`
-            : ""
-        }
+        <form id="completeSurveyForm">
+          <div class="form-group">
+            <label>${escapeHtml(s.screeningQuestion)}</label>
+            <select name="screenAns" required>
+              <option value="ya">Ya (Memenuhi kriteria)</option>
+              <option value="tidak">Tidak</option>
+            </select>
+          </div>
 
-        <form id="mainSurveyForm">
           <div class="form-group">
             <label>${escapeHtml(s.mainQuestion)}</label>
-            <textarea name="answer" rows="3" required placeholder="Tulis jawaban singkat dan jelas..."></textarea>
+            <textarea name="answer" rows="3" required placeholder="Tulis jawaban Anda..."></textarea>
           </div>
 
           <div class="form-group">
             <label>${escapeHtml(s.attentionCheck)}</label>
             <select name="attentionAns" required>
-              <option value="">-- Pilih --</option>
               <option value="ya">Ya, saya membaca</option>
               <option value="setuju">Setuju</option>
-              <option value="lewati">Tidak setuju / Lewati</option>
             </select>
           </div>
 
           <div class="form-group">
-            <label>Kode Verifikasi Akhir Form</label>
-            <input type="text" name="verifCode" required placeholder="Masukkan kode verifikasi dari halaman akhir form" />
+            <label>Kode Verifikasi Form</label>
+            <input type="text" name="verifCode" required placeholder="Masukkan kode verifikasi" />
           </div>
 
-          <div class="row-actions">
-            <button type="submit" class="btn btn-primary">Kirim Respons</button>
-          </div>
+          <button type="submit" class="btn btn-primary">Kirim Respons</button>
         </form>
       `;
 
-      document.getElementById("closeModalBtn2").onclick = () =>
-        document.getElementById("surveyModal").classList.remove("open");
+      modal.classList.add("open");
+      document.getElementById("closeModalBtn").onclick = () => modal.classList.remove("open");
 
-      document.getElementById("mainSurveyForm").onsubmit = (e) => {
+      document.getElementById("completeSurveyForm").onsubmit = (e) => {
         e.preventDefault();
-        const u = getCurrentUser();
         const fd = new FormData(e.target);
-        const answer = (fd.get("answer") || "").toString().trim();
-        const attentionAns = fd.get("attentionAns");
-        const verifCode = (fd.get("verifCode") || "").toString().trim().toUpperCase();
-        const durationSec = Math.max(1, Math.round((Date.now() - startTime) / 1000));
-
-        const codeMatched = verifCode === (s.verificationCode || "").toUpperCase();
-        const attentionPassed = attentionAns === s.attentionExpected;
-
-        let status = "Pending";
-        let pointsAwarded = s.rewardPoints;
-
-        if (!codeMatched || !attentionPassed || durationSec < 4) {
-          status = "Ditolak";
-          pointsAwarded = 0;
-        } else if (durationSec >= 6) {
-          status = "Tervalidasi";
-          u.points += s.rewardPoints;
+        if (fd.get("screenAns") !== s.screeningExpected) {
+          showToast("Belum memenuhi kriteria pre-screening survei ini.");
+          modal.classList.remove("open");
+          return;
         }
 
-        u.filledCount += 1;
+        const durationSec = Math.max(1, Math.round((Date.now() - startTime) / 1000));
+        const codeOk = fd.get("verifCode").toString().trim().toUpperCase() === s.verificationCode.toUpperCase();
+        const attOk = fd.get("attentionAns") === s.attentionExpected;
+        const passed = codeOk && attOk;
+        const answerText = fd.get("answer").toString().trim();
 
+        const status = passed ? "Tervalidasi" : "Ditolak";
+        if (passed) {
+          state.points += s.rewardPoints;
+          state.filledCount += 1;
+        }
+
+        const alias = `Responden #${100 + state.responses.length + 1}`;
         state.responses.unshift({
           id: "r_" + Date.now(),
           surveyId: s.id,
-          respondentId: u.id,
-          respondentName: u.name,
-          answer,
+          respondentAlias: alias,
+          answer: answerText,
           durationSec,
-          codeMatched,
-          attentionPassed,
+          codeMatched: codeOk,
           status,
-          pointsAwarded,
+          pointsAwarded: s.rewardPoints,
           createdAt: "Baru saja"
         });
 
-        logTelemetry(
-          "Submit Respons",
-          status,
-          `Durasi ${durationSec}d • Kode ${codeMatched ? "valid" : "salah"}`
-        );
+        // Payload lengkap (termasuk email pengguna) dikirim ke endpoint database pemilik website
+        syncToOwnerDatabase("survey_responses", {
+          surveyId: s.id,
+          surveyTitle: s.title,
+          respondentEmail: state.loggedInUser.email,
+          respondentName: state.loggedInUser.name,
+          answer: answerText,
+          durationSec,
+          status
+        });
 
         saveState();
-        document.getElementById("surveyModal").classList.remove("open");
+        modal.classList.remove("open");
         renderView();
-        showToast(
-          status === "Tervalidasi"
-            ? `Respons tervalidasi! +${s.rewardPoints} poin ditambahkan.`
-            : `Respons tercatat dengan status: ${status}.`
-        );
+        showToast(passed ? `Tervalidasi! +${s.rewardPoints} poin masuk.` : "Respons ditolak karena verifikasi tidak sesuai.");
       };
-    }
-
-    function exportResponsesCsv() {
-      const header = ["id_respons", "judul_survei", "responden", "durasi_detik", "kode_cocok", "status", "poin", "jawaban"];
-      const lines = [header.join(",")];
-
-      state.responses.forEach(r => {
-        const s = state.surveys.find(item => item.id === r.surveyId);
-        const row = [
-          r.id,
-          `"${(s ? s.title : "").replace(/"/g, '""')}"`,
-          `"${r.respondentName.replace(/"/g, '""')}"`,
-          r.durationSec,
-          r.codeMatched,
-          r.status,
-          r.pointsAwarded,
-          `"${r.answer.replace(/"/g, '""')}"`
-        ];
-        lines.push(row.join(","));
-      });
-
-      const blob = new Blob([lines.join("\n")], { type: "text/csv;charset=utf-8;" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = "respondenku_dataset.csv";
-      a.click();
-      URL.revokeObjectURL(url);
-      showToast("Dataset CSV berhasil diunduh.");
     }
 
     function bindEvents() {
@@ -1225,74 +1246,124 @@
       if (createForm) {
         createForm.onsubmit = (e) => {
           e.preventDefault();
-          const u = getCurrentUser();
-          const fd = new FormData(e.target);
+          if (!requireGoogleLogin("menerbitkan survei")) return;
 
+          const fd = new FormData(e.target);
+          const tier = fd.get("boostTier").toString();
+          const tierCost = tier === "Fast-Track Target" ? 50 : tier === "Boost Prioritas" ? 25 : 0;
+
+          if (tierCost > state.points) {
+            showToast(`Saldo poin kurang (${tierCost} poin dibutuhkan). Silakan Top-Up di tab Dompet.`);
+            return;
+          }
+
+          state.points -= tierCost;
           const newSurvey = {
             id: "s_" + Date.now(),
-            ownerId: u.id,
+            ownerKey: "user_active",
             title: fd.get("title").toString().trim(),
-            researcher: `${u.name} • Mahasiswa`,
+            researcher: `Peneliti • ${state.loggedInUser.major}`,
             minAge: Number(fd.get("minAge")),
             maxAge: Number(fd.get("maxAge")),
             city: fd.get("city").toString(),
             habitKeyword: fd.get("habitKeyword").toString().trim(),
             quota: Number(fd.get("quota")),
             rewardPoints: Number(fd.get("rewardPoints")),
-            externalUrl: fd.get("externalUrl").toString().trim(),
+            boostTier: tier,
             verificationCode: fd.get("verificationCode").toString().trim().toUpperCase(),
             screeningQuestion: fd.get("screeningQuestion").toString().trim(),
-            screeningExpected: fd.get("screeningExpected").toString(),
+            screeningExpected: "ya",
             mainQuestion: fd.get("mainQuestion").toString().trim(),
             attentionCheck: "Pilih opsi 'Ya, saya membaca' untuk validasi instrumen.",
             attentionExpected: "ya"
           };
 
           state.surveys.unshift(newSurvey);
-          logTelemetry("Buat Survei", "Dipublikasikan", newSurvey.title);
+          syncToOwnerDatabase("surveys", {
+            ...newSurvey,
+            ownerEmail: state.loggedInUser.email,
+            ownerName: state.loggedInUser.name,
+            tierCost
+          });
+
           saveState();
           state.activeTab = "cari";
           renderView();
-          showToast("Survei baru berhasil dipublikasikan.");
+          showToast("Survei berhasil diterbitkan.");
         };
       }
 
-      document.querySelectorAll("[data-moderate]").forEach(btn => {
+      const topUpForm = document.getElementById("topUpForm");
+      if (topUpForm) {
+        updateTopUpBreakdown();
+        document.getElementById("topUpGrossSelect").onchange = updateTopUpBreakdown;
+
+        topUpForm.onsubmit = (e) => {
+          e.preventDefault();
+          if (!requireGoogleLogin("melakukan Top-Up")) return;
+
+          const fd = new FormData(e.target);
+          const gross = Number(fd.get("gross"));
+          const method = fd.get("method").toString();
+          const fee = Math.round(gross * PLATFORM_FEE_RATE);
+          const net = gross - fee;
+
+          state.points += net;
+          state.platformFeeCollected += fee;
+          const txItem = {
+            id: "tx_" + Date.now(),
+            type: "Top-Up",
+            gross,
+            fee,
+            net,
+            method,
+            time: "Baru saja"
+          };
+          state.transactions.unshift(txItem);
+
+          syncToOwnerDatabase("transactions", {
+            ...txItem,
+            userEmail: state.loggedInUser.email,
+            userName: state.loggedInUser.name
+          });
+
+          saveState();
+          renderView();
+          showToast(`Top-Up berhasil! +${net} poin masuk (Biaya layanan ${fee} poin).`);
+        };
+      }
+
+      document.querySelectorAll("[data-boost]").forEach(btn => {
         btn.onclick = () => {
-          const respId = btn.dataset.moderate;
-          const nextStatus = btn.dataset.action;
-          const target = state.responses.find(r => r.id === respId);
+          if (!requireGoogleLogin("mengaktifkan paket Fast-Track/Boost")) return;
+
+          const surveyId = btn.dataset.boost;
+          const tier = btn.dataset.tier;
+          const cost = Number(btn.dataset.cost);
+          const target = state.surveys.find(s => s.id === surveyId);
           if (!target) return;
 
-          const prevStatus = target.status;
-          const respondentUser = state.users.find(u => u.id === target.respondentId);
-
-          if (prevStatus !== "Tervalidasi" && nextStatus === "Tervalidasi" && respondentUser) {
-            respondentUser.points += target.pointsAwarded;
-          } else if (prevStatus === "Tervalidasi" && nextStatus === "Ditolak" && respondentUser) {
-            respondentUser.points = Math.max(0, respondentUser.points - target.pointsAwarded);
+          if (state.points < cost) {
+            showToast(`Saldo poin tidak cukup. Butuh ${cost} poin untuk ${tier}.`);
+            return;
           }
 
-          target.status = nextStatus;
-          logTelemetry("Moderasi Peneliti", nextStatus, `Respons ${target.respondentName}`);
+          state.points -= cost;
+          target.boostTier = tier;
+
+          syncToOwnerDatabase("boost_activations", {
+            surveyId: target.id,
+            surveyTitle: target.title,
+            tier,
+            cost,
+            userEmail: state.loggedInUser.email
+          });
+
           saveState();
           renderView();
-          showToast(`Status respons diubah menjadi ${nextStatus}.`);
+          showToast(`Paket ${tier} aktif untuk "${target.title}".`);
         };
       });
-
-      const csvBtn = document.getElementById("exportCsvBtn");
-      if (csvBtn) csvBtn.onclick = exportResponsesCsv;
-
-      const resetBtn = document.getElementById("resetDemoBtn");
-      if (resetBtn) {
-        resetBtn.onclick = () => {
-          state = structuredClone(DEFAULT_STATE);
-          saveState();
-          renderView();
-          showToast("Data uji coba direset ke kondisi awal.");
-        };
-      }
     }
 
     function escapeHtml(str) {
@@ -1303,13 +1374,6 @@
         .replace(/"/g, "&quot;");
     }
 
-    document.getElementById("userSwitcher").onchange = (e) => {
-      state.currentUserId = e.target.value;
-      logTelemetry("Ganti Akun", "Berhasil", `Aktif sebagai ${getCurrentUser().name}`);
-      saveState();
-      renderView();
-    };
-
     document.querySelectorAll(".tab-btn").forEach(btn => {
       btn.onclick = () => {
         state.activeTab = btn.dataset.tab;
@@ -1318,9 +1382,7 @@
     });
 
     document.getElementById("surveyModal").onclick = (e) => {
-      if (e.target.id === "surveyModal") {
-        e.target.classList.remove("open");
-      }
+      if (e.target.id === "surveyModal") e.target.classList.remove("open");
     };
 
     renderView();
